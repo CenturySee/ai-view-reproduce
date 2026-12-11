@@ -1,0 +1,5 @@
+__pycache__/
+.venv/
+/data_pipeline/data/raw/
+/data_pipeline/data/cache_cn/
+/data_pipeline/data/cache_cn_fast/

@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>沪深 300 历史财报整理与异常标红看板 (2015–2024)</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --bg-card: rgba(17, 19, 27, 0.92);
+      --bg-elev: rgba(25, 28, 39, 0.92);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --dim: #64748b;
+      --red: #ff3b30;
+      --red-bg: rgba(255, 59, 48, 0.12);
+      --emerald: #34d399;
+      --emerald-bg: rgba(52, 211, 153, 0.1);
+      --amber: #fbbf24;
+      --cyan: #38bdf8;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(52, 211, 153, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 12%, rgba(255, 59, 48, 0.12), transparent 45%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
+      padding: 24px 32px 60px;
+    }
+
+    .container {
+      max-width: 1460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .compliance-box {
+      text-align: right;
+      font-size: 12px;
+      line-height: 1.55;
+      color: rgba(203, 213, 225, 0.72);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    /* Controls Card */
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .year-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #08080a;
+      box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    }
+
+    .pill.active-red {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 59, 48, 0.35);
+    }
+
+    .action-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn.reveal-on {
+      border-color: var(--amber);
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+    }
+
+    /* Sliders Row */
+    .sliders-grid {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      align-items: center;
+    }
+
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .slider-val {
+      font-family: var(--mono);
+      font-weight: 800;
+      color: var(--red);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-card.red { border-color: rgba(255, 59, 48, 0.45); background: linear-gradient(180deg, rgba(255,59,48,0.08), var(--bg-card)); }
+    .kpi-card.green { border-color: rgba(52, 211, 153, 0.4); background: linear-gradient(180deg, rgba(52,211,153,0.07), var(--bg-card)); }
+    .kpi-card.amber { border-color: rgba(251, 191, 36, 0.4); }
+
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-num { font-size: 30px; font-weight: 900; font-family: var(--mono); }
+    .kpi-sub { font-size: 12px; color: var(--dim); }
+
+    /* Main Table */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
+    }
+
+    .table-header-bar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover { color: var(--text); }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: background 0.14s ease;
+      cursor: pointer;
+    }
+
+    tbody tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    tbody tr.row-alert {
+      background: rgba(255, 59, 48, 0.085);
+    }
+
+    tbody tr.row-alert:hover {
+      background: rgba(255, 59, 48, 0.15);
+    }
+
+    td {
+      padding: 13px 14px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono { font-family: var(--mono); }
+    .rank-badge {
+      display: inline-flex;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-weight: 800;
+      font-size: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--muted);
+    }
+    .rank-badge.top10 {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+    }
+
+    .stock-name { font-weight: 800; font-size: 15px; color: #fff; }
+    .stock-code { font-family: var(--mono); font-size: 12px; color: var(--dim); margin-left: 6px; }
+
+    .tag-red {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ff6b63;
+      background: rgba(255, 59, 48, 0.14);
+      border: 1px solid rgba(255, 59, 48, 0.4);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    .tag-green {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    .val-pos { color: var(--emerald); font-weight: 800; }
+    .val-neg { color: var(--red); font-weight: 800; }
+    .val-amber { color: var(--amber); font-weight: 800; }
+
+    /* Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 99;
+    }
+
+    .drawer-backdrop.open { display: flex; }
+
+    .drawer {
+      width: 480px;
+      max-width: 92vw;
+      height: 100%;
+      background: #0d0f16;
+      border-left: 1px solid var(--border-strong);
+      padding: 28px 26px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover { color: #fff; border-color: var(--border-strong); }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .metric-box .m-label { font-size: 12px; color: var(--muted); }
+    .metric-box .m-val { font-size: 22px; font-weight: 900; font-family: var(--mono); margin-top: 6px; }
+    .metric-box .m-prev { font-size: 12px; color: var(--dim); margin-top: 4px; font-family: var(--mono); }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--dim);
+      text-align: center;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div>
+        <div class="brand-tag">● AI 财报整理工作台 · 离线单页版</div>
+        <h1>沪深 300 历史高股息财报整理与异常标红看板</h1>
+        <div class="subtitle" id="metaSource">加载公开历史年报数据中...</div>
+      </div>
+      <div class="compliance-box">
+        <div>历史数据回溯演示</div>
+        <div>不构成任何投资建议</div>
+        <div>工具仅作财务整理</div>
+      </div>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="panel">
+      <div class="controls-row">
+        <div class="year-pills" id="yearPills">
+          <span class="pill-label">入选年末</span>
+        </div>
+
+        <div class="action-group">
+          <div class="year-pills" id="poolPills">
+            <button class="pill active" data-pool="top10">狗股前 10</button>
+            <button class="pill" data-pool="top25">高股息前 25</button>
+          </div>
+          <div class="year-pills" id="filterPills">
+            <button class="pill active" data-filter="all">全部</button>
+            <button class="pill" data-filter="alert">仅红灯</button>
+            <button class="pill" data-filter="clean">仅正常</button>
+          </div>
+          <button class="btn" id="toggleRevealBtn">👁 揭晓次年历史结果</button>
+          <button class="btn" id="exportCsvBtn">⬇ 导出 CSV</button>
+        </div>
+      </div>
+
+      <!-- Interactive Red-Flag Sliders -->
+      <div class="sliders-grid">
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>红灯 1 · 净利润同比低于</span>
+            <span class="slider-val" id="yoyVal">-15%</span>
+          </div>
+          <input type="range" id="yoySlider" min="-60" max="10" step="5" value="-15" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>红灯 2 · 经营现金流/净利低于</span>
+            <span class="slider-val" id="cfoVal">0.50</span>
+          </div>
+          <input type="range" id="cfoSlider" min="-1.0" max="1.2" step="0.1" value="0.5" />
+        </div>
+
+        <div class="slider-item">
+          <div class="slider-head">
+            <span>红灯 3 · 异常股息率提示线（高于）</span>
+            <span class="slider-val" id="dyCapVal">12.0%</span>
+          </div>
+          <input type="range" id="dyCapSlider" min="6" max="20" step="0.5" value="12" />
+        </div>
+
+        <div class="slider-item" style="gap: 10px;">
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="peNegCheck" checked />
+            <span>PE-TTM ≤ 0（亏损）自动标红灯</span>
+          </label>
+          <label class="checkbox-wrap">
+            <input type="checkbox" id="exemptBankCheck" checked />
+            <span>银行/金融类豁免经营现金流口径</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Summary -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">当前检视历史样本</div>
+        <div class="kpi-num" id="kpiTotal">-</div>
+        <div class="kpi-sub" id="kpiYearSub">-</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">🔴 触发财务红灯条目</div>
+        <div class="kpi-num" style="color: var(--red);" id="kpiAlert">-</div>
+        <div class="kpi-sub" id="kpiAlertSub">点击任意行展开两年公开年报对比</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">🟢 财务指标正常条目</div>
+        <div class="kpi-num" style="color: var(--emerald);" id="kpiClean">-</div>
+        <div class="kpi-sub">未触发当前设定的异常阈值</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label" id="kpiRetLabel">次年历史回溯对照（默认隐藏）</div>
+        <div class="kpi-num" style="color: var(--amber); font-size: 22px; line-height: 1.35;" id="kpiRetVal">点击右上角揭晓</div>
+        <div class="kpi-sub" id="kpiRetSub">仅作公开历史数据验证，不代表未来</div>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-wrap">
+      <div class="table-header-bar">
+        <div style="font-weight: 800; font-size: 15px;" id="tableTitle">历史公开财报明细</div>
+        <div style="font-size: 12px; color: var(--muted);">提示：点击表头可排序 · 点击任意公司行查看两年公开年报详情</div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="dy_rank">股息排名</th>
+              <th data-sort="name">公司名称</th>
+              <th data-sort="dy_pct">年末股息率</th>
+              <th data-sort="pe_ttm">PE-TTM</th>
+              <th data-sort="yoy_ni_pct">净利润同比</th>
+              <th data-sort="cfo_to_np">CFO / 净利</th>
+              <th data-sort="roe_pct">ROE</th>
+              <th>异常红灯诊断</th>
+              <th data-sort="next_yr_ret_pct" id="nextRetHeader" style="display: none;">次年含分红回报</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      数据源：Baostock 历年真实沪深 300 成分股、除权除息及 Q4 公开年度报告数据 · 零幸存者偏差 · 本工具仅作历史财务数据整理演练，不构成任何证券买卖建议。
+    </div>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <div style="font-size: 12px; color: var(--cyan); font-weight: 700;" id="drawerMeta">-</div>
+          <div style="font-size: 26px; font-weight: 900; margin-top: 4px;" id="drawerName">-</div>
+        </div>
+        <button class="close-btn" id="closeDrawerBtn">×</button>
+      </div>
+
+      <div id="drawerFlags" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
+
+      <div class="detail-grid" id="drawerMetrics"></div>
+
+      <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 13px; line-height: 1.65; color: #cbd5e1;" id="drawerSummary"></div>
+    </div>
+  </div>
+
+  <!-- Offline zero-CORS dataset bundle -->
+  <script src="./dashboard_data.js"></script>
+  <script>
+    const DATA = window.__DASHBOARD_DATA__;
+    const state = {
+      year: (DATA && DATA.meta && DATA.meta.default_year) || "2020",
+      pool: "top10",
+      filter: "all",
+      revealNextYr: false,
+      yoyThreshold: -15,
+      cfoThreshold: 0.5,
+      dyCapThreshold: 12.0,
+      peNegAlert: true,
+      exemptBank: true,
+      sortKey: "dy_rank",
+      sortAsc: true,
+    };
+
+    const BANK_KEYWORDS = ["银行", "保险", "平安", "人寿", "太保", "证券", "信托", "金融"];
+    const isFinancialStock = (name) => BANK_KEYWORDS.some((kw) => name.includes(kw));
+
+    function evaluateRow(row) {
+      const flags = [];
+      if (state.peNegAlert && row.pe_ttm !== null && row.pe_ttm <= 0) {
+        flags.push(`PE 为负 (${row.pe_ttm})`);
+      }
+      if (row.yoy_ni_pct !== null && row.yoy_ni_pct < state.yoyThreshold) {
+        flags.push(`净利下滑 (${row.yoy_ni_pct.toFixed(1)}%)`);
+      }
+      const skipCfo = state.exemptBank && isFinancialStock(row.name);
+      if (!skipCfo && row.cfo_to_np !== null && row.cfo_to_np < state.cfoThreshold) {
+        flags.push(`CFO/净利偏低 (${row.cfo_to_np.toFixed(2)})`);
+      }
+      if (row.dy_pct > state.dyCapThreshold) {
+        flags.push(`极高股息警戒 (${row.dy_pct.toFixed(1)}%)`);
+      }
+      const hasNoFin = row.yoy_ni_pct === null && row.cfo_to_np === null && row.roe_pct === null;
+      return { ...row, flags, isAlert: flags.length > 0, hasNoFin };
+    }
+
+    function fmtNum(v, suffix = "") {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      return `${Number(v).toFixed(2)}${suffix}`;
+    }
+
+    function fmtSigned(v, suffix = "%") {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      const n = Number(v);
+      return `${n > 0 ? "+" : ""}${n.toFixed(1)}${suffix}`;
+    }
+
+    function initControls() {
+      document.getElementById("metaSource").textContent =
+        `${DATA.meta.source} · 共 ${DATA.meta.years.length} 个完整历史年份（${DATA.meta.years[0]}–${DATA.meta.years[DATA.meta.years.length - 1]}）`;
+
+      const yearContainer = document.getElementById("yearPills");
+      DATA.meta.years.forEach((y) => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (y === state.year ? " active" : "");
+        btn.textContent = y;
+        btn.dataset.year = y;
+        btn.onclick = () => {
+          state.year = y;
+          yearContainer.querySelectorAll(".pill").forEach((b) => b.classList.toggle("active", b.dataset.year === y));
+          render();
+        };
+        yearContainer.appendChild(btn);
+      });
+
+      document.querySelectorAll("#poolPills .pill").forEach((btn) => {
+        btn.onclick = () => {
+          state.pool = btn.dataset.pool;
+          document.querySelectorAll("#poolPills .pill").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        };
+      });
+
+      document.querySelectorAll("#filterPills .pill").forEach((btn) => {
+        btn.onclick = () => {
+          state.filter = btn.dataset.filter;
+          document.querySelectorAll("#filterPills .pill").forEach((b) => {
+            b.classList.remove("active", "active-red");
+            if (b === btn) b.classList.add(state.filter === "alert" ? "active-red" : "active");
+          });
+          render();
+        };
+      });
+
+      const revealBtn = document.getElementById("toggleRevealBtn");
+      revealBtn.onclick = () => {
+        state.revealNextYr = !state.revealNextYr;
+        revealBtn.classList.toggle("reveal-on", state.revealNextYr);
+        revealBtn.textContent = state.revealNextYr ? "🙈 隐藏次年历史结果" : "👁 揭晓次年历史结果";
+        render();
+      };
+
+      document.getElementById("yoySlider").oninput = (e) => {
+        state.yoyThreshold = Number(e.target.value);
+        document.getElementById("yoyVal").textContent = `${state.yoyThreshold}%`;
+        render();
+      };
+      document.getElementById("cfoSlider").oninput = (e) => {
+        state.cfoThreshold = Number(e.target.value);
+        document.getElementById("cfoVal").textContent = state.cfoThreshold.toFixed(2);
+        render();
+      };
+      document.getElementById("dyCapSlider").oninput = (e) => {
+        state.dyCapThreshold = Number(e.target.value);
+        document.getElementById("dyCapVal").textContent = `${state.dyCapThreshold.toFixed(1)}%`;
+        render();
+      };
+      document.getElementById("peNegCheck").onchange = (e) => { state.peNegAlert = e.target.checked; render(); };
+      document.getElementById("exemptBankCheck").onchange = (e) => { state.exemptBank = e.target.checked; render(); };
+
+      document.querySelectorAll("thead th[data-sort]").forEach((th) => {
+        th.onclick = () => {
+          const k = th.dataset.sort;
+          if (state.sortKey === k) state.sortAsc = !state.sortAsc;
+          else { state.sortKey = k; state.sortAsc = k === "dy_rank" || k === "pe_ttm"; }
+          render();
+        };
+      });
+
+      document.getElementById("exportCsvBtn").onclick = exportCsv;
+      document.getElementById("closeDrawerBtn").onclick = closeDrawer;
+      document.getElementById("drawerBackdrop").onclick = (e) => {
+        if (e.target.id === "drawerBackdrop") closeDrawer();
+      };
+    }
+
+    function getEvaluatedRows() {
+      const raw = DATA.by_year[state.year] || [];
+      const subset = state.pool === "top10" ? raw.slice(0, 10) : raw;
+      return subset.map(evaluateRow);
+    }
+
+    function render() {
+      const allEval = getEvaluatedRows();
+      const alertRows = allEval.filter((r) => r.isAlert);
+      const cleanRows = allEval.filter((r) => !r.isAlert);
+
+      // KPIs
+      document.getElementById("kpiTotal").textContent = `${allEval.length} 家`;
+      document.getElementById("kpiYearSub").textContent = `${state.year} 年末真实沪深 300 ${state.pool === "top10" ? "狗股前 10" : "高股息前 25"}`;
+      document.getElementById("kpiAlert").textContent = `${alertRows.length} 家`;
+      document.getElementById("kpiClean").textContent = `${cleanRows.length} 家`;
+
+      const holdYr = Number(state.year) + 1;
+      document.getElementById("tableTitle").textContent =
+        `${state.year} 年末沪深 300 ${state.pool === "top10" ? "狗股前 10" : "高股息前 25"} · 公开年报异常核对表`;
+      const nextHeader = document.getElementById("nextRetHeader");
+      nextHeader.style.display = state.revealNextYr ? "" : "none";
+      nextHeader.textContent = `${holdYr} 年含分红回报`;
+
+      if (state.revealNextYr) {
+        const avg = (arr) => arr.length ? arr.reduce((s, x) => s + x.next_yr_ret_pct, 0) / arr.length : null;
+        const aAvg = avg(alertRows);
+        const cAvg = avg(cleanRows);
+        document.getElementById("kpiRetLabel").textContent = `${holdYr} 年历史均回报（正常 vs 红灯）`;
+        document.getElementById("kpiRetVal").innerHTML =
+          `<span style="color:var(--emerald)">${fmtSigned(cAvg)}</span> <span style="color:var(--dim);font-size:16px">vs</span> <span style="color:var(--red)">${fmtSigned(aAvg)}</span>`;
+        document.getElementById("kpiRetSub").textContent = `历史回溯等权均值（不代表未来表现）`;
+      } else {
+        document.getElementById("kpiRetLabel").textContent = `${holdYr} 年历史回溯对照（已隐藏）`;
+        document.getElementById("kpiRetVal").textContent = "点击右上角揭晓";
+        document.getElementById("kpiRetSub").textContent = "先看公开年报红灯，再对照次年历史结果";
+      }
+
+      // Filter & sort
+      let shown = allEval;
+      if (state.filter === "alert") shown = alertRows;
+      else if (state.filter === "clean") shown = cleanRows;
+
+      shown = [...shown].sort((a, b) => {
+        const va = a[state.sortKey];
+        const vb = b[state.sortKey];
+        if (va === null || va === undefined) return 1;
+        if (vb === null || vb === undefined) return -1;
+        if (typeof va === "string") return state.sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+        return state.sortAsc ? va - vb : vb - va;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      shown.forEach((r) => {
+        const tr = document.createElement("tr");
+        if (r.isAlert) tr.className = "row-alert";
+        tr.onclick = () => openDrawer(r);
+
+        const yoyClass = r.yoy_ni_pct !== null && r.yoy_ni_pct < state.yoyThreshold ? "val-neg" : r.yoy_ni_pct > 0 ? "val-pos" : "";
+        const cfoSkip = state.exemptBank && isFinancialStock(r.name);
+        const cfoClass = !cfoSkip && r.cfo_to_np !== null && r.cfo_to_np < state.cfoThreshold ? "val-neg" : "";
+        const peClass = r.pe_ttm !== null && r.pe_ttm <= 0 ? "val-neg" : "";
+        const retClass = r.next_yr_ret_pct >= 0 ? "val-pos" : "val-neg";
+
+        const flagHtml = r.isAlert
+          ? r.flags.map((f) => `<span class="tag-red">🔴 ${f}</span>`).join("")
+          : r.hasNoFin
+            ? `<span class="tag-green" style="color:var(--muted);background:rgba(148,163,184,0.12);border-color:rgba(148,163,184,0.35);">⚪ 年报字段待补</span>`
+            : `<span class="tag-green">🟢 财务正常</span>`;
+
+        tr.innerHTML = `
+          <td><span class="rank-badge ${r.dy_rank <= 10 ? "top10" : ""}">${r.dy_rank}</span></td>
+          <td><span class="stock-name">${r.name}</span><span class="stock-code">${r.ticker}</span></td>
+          <td class="mono val-amber">${r.dy_pct.toFixed(2)}%</td>
+          <td class="mono ${peClass}">${fmtNum(r.pe_ttm)}</td>
+          <td class="mono ${yoyClass}">${fmtSigned(r.yoy_ni_pct)}</td>
+          <td class="mono ${cfoClass}">${cfoSkip ? `${fmtNum(r.cfo_to_np)} (金融)` : fmtNum(r.cfo_to_np)}</td>
+          <td class="mono">${fmtNum(r.roe_pct, "%")}</td>
+          <td>${flagHtml}</td>
+          <td class="mono ${retClass}" style="display:${state.revealNextYr ? "" : "none"}">${fmtSigned(r.next_yr_ret_pct)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openDrawer(r) {
+      document.getElementById("drawerMeta").textContent =
+        `${r.form_year} 年末沪深 300 股息率第 ${r.dy_rank} 名 · 代码 ${r.code}`;
+      document.getElementById("drawerName").textContent = `${r.name} (${r.ticker})`;
+
+      document.getElementById("drawerFlags").innerHTML = r.isAlert
+        ? r.flags.map((f) => `<span class="tag-red">🔴 ${f}</span>`).join("")
+        : `<span class="tag-green">🟢 未触发当前红灯阈值</span>`;
+
+      document.getElementById("drawerMetrics").innerHTML = `
+        <div class="metric-box">
+          <div class="m-label">${r.form_year} 年末股息率（税前派现/收盘）</div>
+          <div class="m-val" style="color:var(--amber)">${r.dy_pct.toFixed(2)}%</div>
+          <div class="m-prev">派现 ${r.cash_div} 元 / 股价 ${r.unadj_close ?? "—"} 元</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">${r.form_year} 年末 PE-TTM / PB</div>
+          <div class="m-val" style="color:${r.pe_ttm <= 0 ? "var(--red)" : "#fff"}">${fmtNum(r.pe_ttm)}</div>
+          <div class="m-prev">PB-MRQ: ${fmtNum(r.pb_mrq)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">${r.form_year} 归母/净利润（亿元）</div>
+          <div class="m-val">${fmtNum(r.net_profit_yi, " 亿")}</div>
+          <div class="m-prev">${r.form_year - 1} 年: ${fmtNum(r.prev_net_profit_yi, " 亿")}</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">${r.form_year} 净利润同比增速</div>
+          <div class="m-val" style="color:${r.yoy_ni_pct < 0 ? "var(--red)" : "var(--emerald)"}">${fmtSigned(r.yoy_ni_pct)}</div>
+          <div class="m-prev">${r.form_year - 1} 年: ${fmtSigned(r.prev_yoy_ni_pct)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">${r.form_year} 经营现金流 / 净利润</div>
+          <div class="m-val" style="color:${r.cfo_to_np < 0 ? "var(--red)" : "#fff"}">${fmtNum(r.cfo_to_np)}</div>
+          <div class="m-prev">${r.form_year - 1} 年: ${fmtNum(r.prev_cfo_to_np)}</div>
+        </div>
+        <div class="metric-box">
+          <div class="m-label">${r.hold_year} 年含分红总回报（历史实测）</div>
+          <div class="m-val" style="color:${r.next_yr_ret_pct < 0 ? "var(--red)" : "var(--emerald)"}">
+            ${state.revealNextYr ? fmtSigned(r.next_yr_ret_pct) : "已隐藏"}
+          </div>
+          <div class="m-prev">${r.form_year} 营收: ${fmtNum(r.revenue_yi, " 亿")} · ROE ${fmtNum(r.roe_pct, "%")}</div>
+        </div>
+      `;
+
+      document.getElementById("drawerSummary").innerHTML = r.isAlert
+        ? `<b>公开年报客观核对记录：</b>该公司在 ${r.form_year} 年末账面股息率达到 <b>${r.dy_pct.toFixed(2)}%</b>，但对应年份公开年报已触发 <b>${r.flags.join("、")}</b> 等异常标记。此面板仅用于快速定位需要人工进一步阅读年报附注的条目，不构成任何投资判断。`
+        : `<b>公开年报客观核对记录：</b>该公司在 ${r.form_year} 年末账面股息率为 <b>${r.dy_pct.toFixed(2)}%</b>，按当前设定的阈值未触发明显财务异常红灯。建议结合行业周期与后续财报持续核查。`;
+
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function exportCsv() {
+      const rows = getEvaluatedRows();
+      const headers = ["入选年份", "股息排名", "代码", "名称", "年末股息率(%)", "PE-TTM", "净利同比(%)", "CFO/净利", "ROE(%)", "是否红灯", "异常标记", "次年含分红回报(%)"];
+      const lines = [headers.join(",")];
+      rows.forEach((r) => {
+        lines.push([
+          r.form_year, r.dy_rank, r.code, `"${r.name}"`, r.dy_pct,
+          r.pe_ttm ?? "", r.yoy_ni_pct ?? "", r.cfo_to_np ?? "", r.roe_pct ?? "",
+          r.isAlert ? "红灯" : "正常", `"${r.flags.join("; ")}"`, r.next_yr_ret_pct
+        ].join(","));
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hs300_audit_${state.year}_${state.pool}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    if (DATA) {
+      initControls();
+      render();
+    } else {
+      document.getElementById("metaSource").textContent = "未找到 dashboard_data.js，请先运行 05_build_dashboard_data.py。";
+    }
+  </script>
+</body>
+</html>

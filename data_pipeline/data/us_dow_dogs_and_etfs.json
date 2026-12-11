@@ -1,0 +1,817 @@
+{
+  "period": "2013-2025",
+  "missing_tickers": [],
+  "patched_delisted_tickers": [
+    "WBA"
+  ],
+  "dogs_of_the_dow": {
+    "years": 13,
+    "cagr_pct": 11.29,
+    "end_value_10k": 40191.24,
+    "ann_vol_pct": 11.31,
+    "max_dd_pct": -34.86,
+    "yearly_return_pct": {
+      "2013": 35.36,
+      "2014": 9.99,
+      "2015": 6.82,
+      "2016": 20.45,
+      "2017": 18.39,
+      "2018": 0.02,
+      "2019": 10.88,
+      "2020": -8.01,
+      "2021": 18.94,
+      "2022": 2.16,
+      "2023": 14.52,
+      "2024": 3.4,
+      "2025": 20.73
+    },
+    "yearly_curve_10k": {
+      "2013": 13535.77,
+      "2014": 14887.59,
+      "2015": 15903.63,
+      "2016": 19156.3,
+      "2017": 22679.07,
+      "2018": 22682.62,
+      "2019": 25150.99,
+      "2020": 23135.64,
+      "2021": 27518.51,
+      "2022": 28113.93,
+      "2023": 32196.14,
+      "2024": 33290.03,
+      "2025": 40191.24
+    },
+    "win_years_vs_spy": 6
+  },
+  "dogs_annual_picks": {
+    "2013": [
+      {
+        "ticker": "T",
+        "trailing_dy_pct": 6.91
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.66
+      },
+      {
+        "ticker": "INTC",
+        "trailing_dy_pct": 4.22
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 4.13
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 3.74
+      },
+      {
+        "ticker": "HPQ",
+        "trailing_dy_pct": 3.62
+      },
+      {
+        "ticker": "GE",
+        "trailing_dy_pct": 3.6
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.51
+      },
+      {
+        "ticker": "JNJ",
+        "trailing_dy_pct": 3.42
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 3.26
+      }
+    ],
+    "2014": [
+      {
+        "ticker": "T",
+        "trailing_dy_pct": 6.78
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.22
+      },
+      {
+        "ticker": "INTC",
+        "trailing_dy_pct": 3.47
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.46
+      },
+      {
+        "ticker": "MCD",
+        "trailing_dy_pct": 3.22
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.13
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.12
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 2.91
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 2.88
+      },
+      {
+        "ticker": "JNJ",
+        "trailing_dy_pct": 2.83
+      }
+    ],
+    "2015": [
+      {
+        "ticker": "T",
+        "trailing_dy_pct": 7.25
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.57
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.75
+      },
+      {
+        "ticker": "GE",
+        "trailing_dy_pct": 3.52
+      },
+      {
+        "ticker": "MCD",
+        "trailing_dy_pct": 3.5
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 3.35
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.34
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.12
+      },
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 2.92
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 2.89
+      }
+    ],
+    "2016": [
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.79
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 4.76
+      },
+      {
+        "ticker": "CAT",
+        "trailing_dy_pct": 4.33
+      },
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 3.69
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 3.63
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.47
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.43
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 3.34
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 3.32
+      },
+      {
+        "ticker": "WMT",
+        "trailing_dy_pct": 3.2
+      }
+    ],
+    "2017": [
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.26
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.69
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.64
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 3.38
+      },
+      {
+        "ticker": "CAT",
+        "trailing_dy_pct": 3.32
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 3.31
+      },
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 3.3
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 3.28
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 3.22
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 3.18
+      }
+    ],
+    "2018": [
+      {
+        "ticker": "GE",
+        "trailing_dy_pct": 4.81
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.39
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 3.85
+      },
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 3.66
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.53
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.45
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.36
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 3.23
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 2.98
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 2.95
+      }
+    ],
+    "2019": [
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 5.46
+      },
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 4.74
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.22
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 4.12
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 3.29
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.12
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 3.09
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 2.95
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 2.86
+      },
+      {
+        "ticker": "DD",
+        "trailing_dy_pct": 2.84
+      }
+    ],
+    "2020": [
+      {
+        "ticker": "XOM",
+        "trailing_dy_pct": 4.92
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 4.8
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.95
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 3.95
+      },
+      {
+        "ticker": "DOW",
+        "trailing_dy_pct": 3.84
+      },
+      {
+        "ticker": "PFE",
+        "trailing_dy_pct": 3.68
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 3.26
+      },
+      {
+        "ticker": "WBA",
+        "trailing_dy_pct": 3.05
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 2.89
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 2.88
+      }
+    ],
+    "2021": [
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 6.11
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 5.17
+      },
+      {
+        "ticker": "DOW",
+        "trailing_dy_pct": 5.05
+      },
+      {
+        "ticker": "WBA",
+        "trailing_dy_pct": 4.64
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.21
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 3.36
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 3.2
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.03
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 2.99
+      },
+      {
+        "ticker": "JPM",
+        "trailing_dy_pct": 2.83
+      }
+    ],
+    "2022": [
+      {
+        "ticker": "DOW",
+        "trailing_dy_pct": 4.94
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 4.86
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 4.74
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 4.52
+      },
+      {
+        "ticker": "WBA",
+        "trailing_dy_pct": 3.62
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.41
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 3.33
+      },
+      {
+        "ticker": "AMGN",
+        "trailing_dy_pct": 3.13
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 2.84
+      },
+      {
+        "ticker": "INTC",
+        "trailing_dy_pct": 2.7
+      }
+    ],
+    "2023": [
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 6.53
+      },
+      {
+        "ticker": "DOW",
+        "trailing_dy_pct": 5.56
+      },
+      {
+        "ticker": "INTC",
+        "trailing_dy_pct": 5.52
+      },
+      {
+        "ticker": "WBA",
+        "trailing_dy_pct": 5.14
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 4.97
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 4.68
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 3.17
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 3.16
+      },
+      {
+        "ticker": "JPM",
+        "trailing_dy_pct": 2.98
+      },
+      {
+        "ticker": "AMGN",
+        "trailing_dy_pct": 2.95
+      }
+    ],
+    "2024": [
+      {
+        "ticker": "WBA",
+        "trailing_dy_pct": 7.35
+      },
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 6.96
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 5.49
+      },
+      {
+        "ticker": "DOW",
+        "trailing_dy_pct": 5.11
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 4.05
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 4.05
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 3.12
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 3.07
+      },
+      {
+        "ticker": "JNJ",
+        "trailing_dy_pct": 3.0
+      },
+      {
+        "ticker": "AMGN",
+        "trailing_dy_pct": 2.96
+      }
+    ],
+    "2025": [
+      {
+        "ticker": "VZ",
+        "trailing_dy_pct": 6.68
+      },
+      {
+        "ticker": "CVX",
+        "trailing_dy_pct": 4.5
+      },
+      {
+        "ticker": "AMGN",
+        "trailing_dy_pct": 3.45
+      },
+      {
+        "ticker": "JNJ",
+        "trailing_dy_pct": 3.4
+      },
+      {
+        "ticker": "MRK",
+        "trailing_dy_pct": 3.14
+      },
+      {
+        "ticker": "KO",
+        "trailing_dy_pct": 3.12
+      },
+      {
+        "ticker": "IBM",
+        "trailing_dy_pct": 3.03
+      },
+      {
+        "ticker": "CSCO",
+        "trailing_dy_pct": 2.69
+      },
+      {
+        "ticker": "MMM",
+        "trailing_dy_pct": 2.6
+      },
+      {
+        "ticker": "PG",
+        "trailing_dy_pct": 2.36
+      }
+    ]
+  },
+  "style_etfs": {
+    "SPY": {
+      "years": 13,
+      "cagr_pct": 14.77,
+      "end_value_10k": 59977.85,
+      "ann_vol_pct": 15.04,
+      "max_dd_pct": -33.72,
+      "yearly_return_pct": {
+        "2013": 32.31,
+        "2014": 13.46,
+        "2015": 1.23,
+        "2016": 12.0,
+        "2017": 21.71,
+        "2018": -4.57,
+        "2019": 31.22,
+        "2020": 18.33,
+        "2021": 28.73,
+        "2022": -18.18,
+        "2023": 26.18,
+        "2024": 24.89,
+        "2025": 17.72
+      },
+      "yearly_curve_10k": {
+        "2013": 13230.77,
+        "2014": 15012.14,
+        "2015": 15197.43,
+        "2016": 17020.8,
+        "2017": 20715.24,
+        "2018": 19768.76,
+        "2019": 25941.32,
+        "2020": 30696.79,
+        "2021": 39515.6,
+        "2022": 32333.49,
+        "2023": 40797.04,
+        "2024": 50949.99,
+        "2025": 59977.85
+      }
+    },
+    "DIA": {
+      "years": 13,
+      "cagr_pct": 12.83,
+      "end_value_10k": 48051.4,
+      "ann_vol_pct": 11.57,
+      "max_dd_pct": -36.7,
+      "yearly_return_pct": {
+        "2013": 29.64,
+        "2014": 9.72,
+        "2015": 0.09,
+        "2016": 16.37,
+        "2017": 28.08,
+        "2018": -3.74,
+        "2019": 25.03,
+        "2020": 9.59,
+        "2021": 20.83,
+        "2022": -7.02,
+        "2023": 16.02,
+        "2024": 14.82,
+        "2025": 14.71
+      },
+      "yearly_curve_10k": {
+        "2013": 12964.13,
+        "2014": 14224.58,
+        "2015": 14237.38,
+        "2016": 16568.37,
+        "2017": 21221.46,
+        "2018": 20427.22,
+        "2019": 25539.46,
+        "2020": 27988.78,
+        "2021": 33817.65,
+        "2022": 31445.23,
+        "2023": 36482.49,
+        "2024": 41890.92,
+        "2025": 48051.4
+      }
+    },
+    "SCHD": {
+      "years": 13,
+      "cagr_pct": 12.08,
+      "end_value_10k": 44065.28,
+      "ann_vol_pct": 12.57,
+      "max_dd_pct": -33.37,
+      "yearly_return_pct": {
+        "2013": 32.88,
+        "2014": 11.68,
+        "2015": -0.3,
+        "2016": 16.45,
+        "2017": 20.85,
+        "2018": -5.56,
+        "2019": 27.29,
+        "2020": 15.03,
+        "2021": 29.88,
+        "2022": -3.26,
+        "2023": 4.54,
+        "2024": 11.66,
+        "2025": 4.34
+      },
+      "yearly_curve_10k": {
+        "2013": 13287.77,
+        "2014": 14840.3,
+        "2015": 14796.3,
+        "2016": 17230.07,
+        "2017": 20822.03,
+        "2018": 19664.63,
+        "2019": 25031.79,
+        "2020": 28793.54,
+        "2021": 37395.86,
+        "2022": 36178.42,
+        "2023": 37822.45,
+        "2024": 42232.46,
+        "2025": 44065.28
+      }
+    },
+    "VYM": {
+      "years": 13,
+      "cagr_pct": 11.93,
+      "end_value_10k": 43300.4,
+      "ann_vol_pct": 11.26,
+      "max_dd_pct": -35.21,
+      "yearly_return_pct": {
+        "2013": 30.08,
+        "2014": 13.54,
+        "2015": 0.28,
+        "2016": 17.04,
+        "2017": 16.42,
+        "2018": -5.92,
+        "2019": 24.06,
+        "2020": 1.14,
+        "2021": 26.2,
+        "2022": -0.43,
+        "2023": 6.57,
+        "2024": 17.6,
+        "2025": 15.42
+      },
+      "yearly_curve_10k": {
+        "2013": 13007.88,
+        "2014": 14769.07,
+        "2015": 14810.5,
+        "2016": 17333.7,
+        "2017": 20179.78,
+        "2018": 18984.65,
+        "2019": 23553.01,
+        "2020": 23822.69,
+        "2021": 30064.04,
+        "2022": 29933.37,
+        "2023": 31901.18,
+        "2024": 37514.44,
+        "2025": 43300.4
+      }
+    },
+    "VTV": {
+      "years": 13,
+      "cagr_pct": 12.27,
+      "end_value_10k": 45015.7,
+      "ann_vol_pct": 11.85,
+      "max_dd_pct": -36.78,
+      "yearly_return_pct": {
+        "2013": 33.09,
+        "2014": 13.17,
+        "2015": -0.98,
+        "2016": 17.1,
+        "2017": 17.14,
+        "2018": -5.47,
+        "2019": 25.66,
+        "2020": 2.33,
+        "2021": 26.53,
+        "2022": -2.09,
+        "2023": 9.32,
+        "2024": 15.95,
+        "2025": 15.27
+      },
+      "yearly_curve_10k": {
+        "2013": 13308.72,
+        "2014": 15061.79,
+        "2015": 14914.46,
+        "2016": 17465.14,
+        "2017": 20459.53,
+        "2018": 19339.59,
+        "2019": 24301.35,
+        "2020": 24868.0,
+        "2021": 31466.57,
+        "2022": 30809.8,
+        "2023": 33679.87,
+        "2024": 39053.23,
+        "2025": 45015.7
+      }
+    },
+    "VUG": {
+      "years": 13,
+      "cagr_pct": 17.07,
+      "end_value_10k": 77602.74,
+      "ann_vol_pct": 21.84,
+      "max_dd_pct": -35.61,
+      "yearly_return_pct": {
+        "2013": 32.48,
+        "2014": 13.61,
+        "2015": 3.24,
+        "2016": 6.27,
+        "2017": 27.72,
+        "2018": -3.32,
+        "2019": 37.03,
+        "2020": 40.25,
+        "2021": 27.35,
+        "2022": -33.16,
+        "2023": 46.83,
+        "2024": 32.69,
+        "2025": 19.4
+      },
+      "yearly_curve_10k": {
+        "2013": 13247.59,
+        "2014": 15051.01,
+        "2015": 15538.54,
+        "2016": 16513.38,
+        "2017": 21091.39,
+        "2018": 20390.79,
+        "2019": 27942.41,
+        "2020": 39188.49,
+        "2021": 49905.33,
+        "2022": 33357.37,
+        "2023": 48979.71,
+        "2024": 64991.45,
+        "2025": 77602.74
+      }
+    }
+  }
+}

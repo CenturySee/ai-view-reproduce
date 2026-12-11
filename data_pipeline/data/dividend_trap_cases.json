@@ -1,0 +1,324 @@
+{
+  "candidates": [
+    {
+      "code": "sh.600340",
+      "name": "华夏幸福",
+      "form_year": 2020,
+      "hold_year": 2021,
+      "trailing_dy_pct": 11.6,
+      "pe_ttm": 4.17,
+      "hold_yr_ret_pct": -72.16,
+      "annual_fundamentals": {
+        "2019": {
+          "netProfit": "14684950797.910000",
+          "MBRevenue": "104697327550.820000",
+          "roeAvg": "0.311509",
+          "CFOToNP": "-2.166783",
+          "YOYNI": "0.244198"
+        },
+        "2020": {
+          "netProfit": "4805739681.500000",
+          "MBRevenue": "100537680141.020000",
+          "roeAvg": "0.065446",
+          "CFOToNP": "-4.819168",
+          "YOYNI": "-0.672744"
+        },
+        "2021": {
+          "netProfit": "-39836092672.450000",
+          "MBRevenue": "42408859706.920000",
+          "roeAvg": "-1.143099",
+          "CFOToNP": "",
+          "YOYNI": "-9.289274"
+        }
+      }
+    },
+    {
+      "code": "sz.000656",
+      "name": "金科股份",
+      "form_year": 2021,
+      "hold_year": 2022,
+      "trailing_dy_pct": 10.04,
+      "pe_ttm": 3.36,
+      "hold_yr_ret_pct": -57.37,
+      "annual_fundamentals": {
+        "2020": {
+          "netProfit": "9704359875.430000",
+          "MBRevenue": "86822424671.660000",
+          "roeAvg": "0.218700",
+          "CFOToNP": "1.494989",
+          "YOYNI": "0.526563"
+        },
+        "2021": {
+          "netProfit": "6688289763.780000",
+          "MBRevenue": "111105449299.730000",
+          "roeAvg": "0.094952",
+          "CFOToNP": "2.123722",
+          "YOYNI": "-0.310795"
+        },
+        "2022": {
+          "netProfit": "-23694884575.550000",
+          "MBRevenue": "54861882200.000000",
+          "roeAvg": "-0.832897",
+          "CFOToNP": "",
+          "YOYNI": "-4.542742"
+        }
+      }
+    },
+    {
+      "code": "sz.002157",
+      "name": "正邦科技",
+      "form_year": 2021,
+      "hold_year": 2022,
+      "trailing_dy_pct": 7.25,
+      "pe_ttm": -4.15,
+      "hold_yr_ret_pct": -56.21,
+      "annual_fundamentals": {
+        "2020": {
+          "netProfit": "5964275265.100000",
+          "MBRevenue": "49044567156.840000",
+          "roeAvg": "0.351911",
+          "CFOToNP": "0.763388",
+          "YOYNI": "2.522855"
+        },
+        "2021": {
+          "netProfit": "-19114599869.180000",
+          "MBRevenue": "47568407992.050000",
+          "roeAvg": "-1.488222",
+          "CFOToNP": "",
+          "YOYNI": "-4.204849"
+        },
+        "2022": {
+          "netProfit": "-14345851913.810000",
+          "MBRevenue": "14415038850.390000",
+          "roeAvg": "",
+          "CFOToNP": "",
+          "YOYNI": "0.249482"
+        }
+      }
+    },
+    {
+      "code": "sz.000625",
+      "name": "长安汽车",
+      "form_year": 2017,
+      "hold_year": 2018,
+      "trailing_dy_pct": 5.1,
+      "pe_ttm": 7.24,
+      "hold_yr_ret_pct": -44.93,
+      "annual_fundamentals": {
+        "2016": {
+          "netProfit": "10276594658.840000",
+          "MBRevenue": "78542441757.000000",
+          "roeAvg": "0.263864",
+          "CFOToNP": "0.222501",
+          "YOYNI": "0.035680"
+        },
+        "2017": {
+          "netProfit": "7208437270.060000",
+          "MBRevenue": "80012205182.000000",
+          "roeAvg": "0.156566",
+          "CFOToNP": "-0.189996",
+          "YOYNI": "-0.298558"
+        },
+        "2018": {
+          "netProfit": "723359381.870000",
+          "MBRevenue": "66298270389.770000",
+          "roeAvg": "0.014508",
+          "CFOToNP": "-5.374196",
+          "YOYNI": "-0.899651"
+        }
+      }
+    },
+    {
+      "code": "sh.600252",
+      "name": "中恒集团",
+      "form_year": 2015,
+      "hold_year": 2016,
+      "trailing_dy_pct": 12.6,
+      "pe_ttm": 17.5,
+      "hold_yr_ret_pct": -37.6,
+      "annual_fundamentals": {
+        "2014": {
+          "netProfit": "1594477547.180000",
+          "MBRevenue": "3205515727.820000",
+          "roeAvg": "0.332232",
+          "CFOToNP": "0.357451",
+          "YOYNI": "1.150298"
+        },
+        "2015": {
+          "netProfit": "520059500.430000",
+          "MBRevenue": "1315561998.680000",
+          "roeAvg": "0.095751",
+          "CFOToNP": "0.560562",
+          "YOYNI": "-0.673837"
+        },
+        "2016": {
+          "netProfit": "489328286.150000",
+          "MBRevenue": "1658383247.350000",
+          "roeAvg": "0.095274",
+          "CFOToNP": "3.056479",
+          "YOYNI": "-0.059092"
+        }
+      }
+    },
+    {
+      "code": "sh.600704",
+      "name": "物产中大",
+      "form_year": 2017,
+      "hold_year": 2018,
+      "trailing_dy_pct": 7.33,
+      "pe_ttm": 12.27,
+      "hold_yr_ret_pct": -30.63,
+      "annual_fundamentals": {
+        "2016": {
+          "netProfit": "2537904590.910000",
+          "MBRevenue": "205600637906.750000",
+          "roeAvg": "0.110616",
+          "CFOToNP": "-0.214333",
+          "YOYNI": "0.375744"
+        },
+        "2017": {
+          "netProfit": "2938304316.670000",
+          "MBRevenue": "274871308294.750000",
+          "roeAvg": "0.106175",
+          "CFOToNP": "-2.844839",
+          "YOYNI": "0.157768"
+        },
+        "2018": {
+          "netProfit": "3425989825.980000",
+          "MBRevenue": "298557309652.150000",
+          "roeAvg": "0.104663",
+          "CFOToNP": "1.906225",
+          "YOYNI": "0.165975"
+        }
+      }
+    },
+    {
+      "code": "sh.601155",
+      "name": "新城控股",
+      "form_year": 2021,
+      "hold_year": 2022,
+      "trailing_dy_pct": 7.04,
+      "pe_ttm": 4.01,
+      "hold_yr_ret_pct": -29.63,
+      "annual_fundamentals": {
+        "2020": {
+          "netProfit": "16465726156.000000",
+          "MBRevenue": "143013199126.000000",
+          "roeAvg": "0.342757",
+          "CFOToNP": "0.023192",
+          "YOYNI": "0.235247"
+        },
+        "2021": {
+          "netProfit": "13759627550.000000",
+          "MBRevenue": "166087362620.000000",
+          "roeAvg": "0.229263",
+          "CFOToNP": "1.597779",
+          "YOYNI": "-0.164347"
+        },
+        "2022": {
+          "netProfit": "1585452714.000000",
+          "MBRevenue": "114106700973.000000",
+          "roeAvg": "0.023467",
+          "CFOToNP": "9.167586",
+          "YOYNI": "-0.884775"
+        }
+      }
+    },
+    {
+      "code": "sh.601699",
+      "name": "潞安环能",
+      "form_year": 2023,
+      "hold_year": 2024,
+      "trailing_dy_pct": 13.01,
+      "pe_ttm": 5.39,
+      "hold_yr_ret_pct": -29.27,
+      "annual_fundamentals": {
+        "2022": {
+          "netProfit": "15643999973.860000",
+          "MBRevenue": "54031720475.340000",
+          "roeAvg": "0.339958",
+          "CFOToNP": "2.158570",
+          "YOYNI": "1.279882"
+        },
+        "2023": {
+          "netProfit": "9275158734.470000",
+          "MBRevenue": "42800051309.800000",
+          "roeAvg": "0.163676",
+          "CFOToNP": "0.954403",
+          "YOYNI": "-0.407385"
+        },
+        "2024": {
+          "netProfit": "2867380226.250000",
+          "MBRevenue": "35389459488.740000",
+          "roeAvg": "0.051971",
+          "CFOToNP": "1.731286",
+          "YOYNI": "-0.690854"
+        }
+      }
+    },
+    {
+      "code": "sz.002146",
+      "name": "荣盛发展",
+      "form_year": 2020,
+      "hold_year": 2021,
+      "trailing_dy_pct": 7.35,
+      "pe_ttm": 3.29,
+      "hold_yr_ret_pct": -28.85,
+      "annual_fundamentals": {
+        "2019": {
+          "netProfit": "9587449278.620000",
+          "MBRevenue": "70911900243.970000",
+          "roeAvg": "0.244934",
+          "CFOToNP": "0.221095",
+          "YOYNI": "0.158333"
+        },
+        "2020": {
+          "netProfit": "7773910384.780000",
+          "MBRevenue": "71511321744.910000",
+          "roeAvg": "0.171998",
+          "CFOToNP": "0.175801",
+          "YOYNI": "-0.189158"
+        },
+        "2021": {
+          "netProfit": "-5002727727.010000",
+          "MBRevenue": "47243953559.700000",
+          "roeAvg": "-0.114998",
+          "CFOToNP": "",
+          "YOYNI": "-1.643528"
+        }
+      }
+    },
+    {
+      "code": "sh.600016",
+      "name": "民生银行",
+      "form_year": 2020,
+      "hold_year": 2021,
+      "trailing_dy_pct": 7.12,
+      "pe_ttm": 4.99,
+      "hold_yr_ret_pct": -21.44,
+      "annual_fundamentals": {
+        "2019": {
+          "netProfit": "54924000000.000000",
+          "MBRevenue": "180441000000.000000",
+          "roeAvg": "0.114640",
+          "CFOToNP": "-1.546264",
+          "YOYNI": "0.091278"
+        },
+        "2020": {
+          "netProfit": "35102000000.000000",
+          "MBRevenue": "184951000000.000000",
+          "roeAvg": "0.065451",
+          "CFOToNP": "-2.347502",
+          "YOYNI": "-0.360899"
+        },
+        "2021": {
+          "netProfit": "34853000000.000000",
+          "MBRevenue": "168804000000.000000",
+          "roeAvg": "0.062295",
+          "CFOToNP": "4.459214",
+          "YOYNI": "-0.007094"
+        }
+      }
+    }
+  ]
+}
